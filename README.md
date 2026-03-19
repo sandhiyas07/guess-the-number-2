@@ -1,5 +1,4 @@
 # guess-the-number-2
-# Guess the Number — Web App
 
 A beginner-friendly browser game built with plain HTML, CSS, and JavaScript. No frameworks, no installs — just open and play.
 
