@@ -1,0 +1,176 @@
+/* ── Google Font ──────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap');
+
+/* ── CSS Variables (your colour palette in one place) ─────── */
+:root {
+  --bg:        #0f0f1a;       /* dark navy background          */
+  --card:      #1a1a2e;       /* slightly lighter card surface */
+  --accent:    #f0c040;       /* golden yellow — the star      */
+  --accent2:   #e05c5c;       /* warm red for "too high"       */
+  --accent3:   #5ce0a0;       /* mint green for "too low"      */
+  --text:      #f0eee8;       /* warm off-white body text      */
+  --muted:     #7a7a9a;       /* subtle grey for hints         */
+  --radius:    16px;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;   /* padding doesn't add extra width */
+  margin: 0;
+  padding: 0;
+}
+
+/* The body fills the whole screen and centres the card */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  /* Subtle dot-grid texture for depth */
+  background-image: radial-gradient(circle, #ffffff0a 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  padding: 24px;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid #ffffff12;
+  border-radius: var(--radius);
+  padding: 48px 40px 40px;
+  width: 100%;
+  max-width: 440px;
+  /* Layered shadow gives a floating look */
+  box-shadow:
+    0 0 0 1px #ffffff08,
+    0 24px 60px #00000080;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Fade-in animation when page loads */
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Title Row ────────────────────────────────────────────── */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dice {
+  font-size: 2rem;
+  /* Gentle spin on hover */
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+.dice:hover { transform: rotate(180deg); }
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+/* ── Subtitle ─────────────────────────────────────────────── */
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.subtitle strong { color: var(--text); }
+
+/* ── Input Row ────────────────────────────────────────────── */
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="number"] {
+  flex: 1;                    /* takes all available space     */
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #ffffff18;
+  background: #ffffff0a;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  /* Hides the ugly default spin arrows */
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { display: none; }
+input[type="number"]:focus {
+  border-color: var(--accent);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+button:active { transform: scale(0.96); }
+
+/* Primary guess button */
+#guessBtn {
+  padding: 14px 22px;
+  background: var(--accent);
+  color: #0f0f1a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#guessBtn:hover { opacity: 0.88; }
+
+/* Secondary reset button */
+#resetBtn {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  border: 1.5px solid #ffffff20;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+}
+#resetBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Feedback Message ─────────────────────────────────────── */
+.feedback {
+  min-height: 28px;           /* reserve space so layout doesn't jump */
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+/* These classes are added by JavaScript to colour the message */
+.feedback.high    { color: var(--accent2); }   /* red   */
+.feedback.low     { color: var(--accent3); }   /* green */
+.feedback.correct { color: var(--accent);  }   /* gold  */
+
+/* ── Attempt Counter ──────────────────────────────────────── */
+.attempts {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- This tells the browser what kind of document this is -->
+  <meta charset="UTF-8" />
+  <!-- This makes the page look good on mobile screens too -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess the Number</title>
+  <!-- Link to our CSS file for styling -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Main card container — everything visible lives inside here -->
+  <div class="card">
+
+    <!-- Game title -->
+    <div class="title-row">
+      <span class="dice">🎲</span>
+      <h1>Guess the Number</h1>
+    </div>
+
+    <!-- Subtitle / instructions -->
+    <p class="subtitle">I'm thinking of a number between <strong>1</strong> and <strong>100</strong>.</p>
+
+    <!-- Input area: text box + guess button -->
+    <div class="input-row">
+      <input
+        type="number"
+        id="guessInput"
+        placeholder="Enter your guess…"
+        min="1"
+        max="100"
+      />
+      <button id="guessBtn" onclick="checkGuess()">Guess!</button>
+    </div>
+
+    <!-- Feedback message (Too high / Too low / Correct!) -->
+    <div id="feedback" class="feedback"></div>
+
+    <!-- Attempt counter -->
+    <div id="attempts" class="attempts">Attempts: 0</div>
+
+    <!-- Reset button — starts a new game -->
+    <button id="resetBtn" onclick="resetGame()">🔄 New Game</button>
+
+  </div>
+
+  <!-- Link to our JavaScript file — placed at the bottom so the HTML loads first -->
+  <script src="script.js"></script>
+
+</body>
+</html>
